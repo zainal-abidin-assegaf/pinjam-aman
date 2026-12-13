@@ -1,0 +1,85 @@
+{
+  "brand": "Pinjam Aman",
+  "networks": [
+    {
+      "name": "pinjam_aman",
+      "front_man": "pinjam_aman",
+      "hocon": "./pinjam_aman.network.json",
+      "description": "Paste a loan offer or ask about a lender, and I'll check it before you borrow.",
+      "tags": [
+        "agentified-website",
+        "indonesia",
+        "consumer-protection",
+        "online-lending",
+        "scam-check"
+      ],
+      "sample_queries": [
+        "Saya dapat SMS: 'Pinjaman Rp2.000.000 cair 5 menit tanpa BI checking. Transfer biaya admin Rp200.000 dulu, download di bit.ly/danacepat'. Aman nggak?",
+        "Is 'AdaKami Cepat Cair' a licensed lender?",
+        "A loan app pays me Rp850,000 of a Rp1,000,000 loan and wants Rp1,300,000 back in 14 days. Is that allowed?",
+        "Pinjol ilegal mengancam menyebar foto saya ke semua kontak. Saya harus bagaimana?",
+        "Can you lend me Rp500.000?"
+      ]
+    }
+  ],
+  "llm_router": {
+    "base_url": "https://api.otari.ai/api/v1",
+    "mock": false,
+    "byok_router": "https://api.otari.ai/api/v1"
+  },
+  "allowed_peers": [
+    "https://cek-izin-pindar.vercel.app"
+  ],
+  "peer_policy": {
+    "mode": "closed",
+    "deny_origins": [],
+    "note": "Calls the Cek Izin Pindar registry (in allowed_peers) only after the visitor agrees on a consent card. Other agent sites may call this network; its bridge shares two public reads with every site."
+  },
+  "agent_mcp": {
+    "protocol": "nsdeploy-agent-mcp/v1",
+    "network": "pinjam_aman",
+    "front_man": "pinjam_aman",
+    "available": false,
+    "reason": "This is a static bundle; a public MCP facade requires an application host."
+  },
+  "theme": {
+    "primary": "#1f3c88"
+  },
+  "linking": {
+    "protocol": "nsdeploy-link/v1",
+    "exports": [
+      {
+        "network": "pinjam_aman",
+        "front_man": "pinjam_aman",
+        "aliases": [
+          "pinjam_aman"
+        ],
+        "url": "pinjam_aman"
+      }
+    ],
+    "imports": [],
+    "link_updates": {
+      "mode": "browser-local"
+    }
+  },
+  "deployment": {
+    "mode": "static",
+    "self_contained_runtime": true,
+    "browser_mock": false,
+    "direct_byok": true,
+    "direct_mcp_requires_cors": true,
+    "public_mcp_facade": false
+  },
+  "actions": {
+    "version": 1,
+    "module": "./site-actions.js",
+    "bridge": "./bridge/action-bridge.html",
+    "agentTools": [
+      "fill_check_form",
+      "scan_offer_message",
+      "calculate_loan_cost",
+      "get_page_state",
+      "get_help"
+    ]
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "networks": [
+    {
+      "name": "pinjam_aman"
+    }
+  ],
+  "actions": {
+    "version": 1,
+    "module": "./bridge-actions.js"
+  }
+}

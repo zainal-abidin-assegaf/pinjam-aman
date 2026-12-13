@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Cek Izin Pindar: is this online lender licensed by OJK?</title>
+  <meta name="description" content="Check an Indonesian online lender (pinjol / pindar) against OJK's list of 94 licensed lenders, see OJK's cost caps, and let any AI agent ask the same questions. An open agentic website.">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="assistant.css">
+  <script type="module" src="js/registry.js"></script>
+  <script type="module" src="site.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="wrap topbar-inner">
+      <a class="brand" href="./">
+        <img src="favicon.svg" alt="" width="32" height="32">
+        <span><strong>Cek Izin Pindar</strong><small data-i18n="brandTag">OJK licence check for online lenders</small></span>
+      </a>
+      <nav class="lang" aria-label="Language">
+        <button type="button" data-lang="id" aria-pressed="false">ID</button>
+        <button type="button" data-lang="en" aria-pressed="true">EN</button>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="wrap">
+        <p class="eyebrow" data-i18n="eyebrow">Open agentic website · registry desk</p>
+        <h1 data-i18n="heroTitle">Is this online lender licensed by OJK?</h1>
+        <p class="lead" data-i18n="heroLead">Type the name of a loan app or lender. We check it against OJK's list of licensed online lenders, and warn you when a name only looks like a licensed one.</p>
+        <form id="search-form" class="search" autocomplete="off">
+          <label for="search-name" class="sr-only" data-i18n="searchLabel">Lender or app name</label>
+          <input id="search-name" name="name" type="text" maxlength="80" required data-i18n-placeholder="searchPlaceholder" placeholder="e.g. Kredit Pintar, AdaKami Cepat Cair">
+          <button type="submit" data-i18n="searchButton">Check licence</button>
+        </form>
+        <p id="search-error" class="form-error" role="alert" hidden></p>
+        <div id="search-result" class="result" aria-live="polite" hidden></div>
+        <p class="snapshot" id="snapshot-line"></p>
+      </div>
+    </section>
+
+    <section class="wrap grid-2" aria-labelledby="rules-heading">
+      <div class="card">
+        <h2 id="rules-heading" data-i18n="rulesTitle">What a licensed lender may charge</h2>
+        <p data-i18n="rulesLead">OJK caps the total daily cost (interest plus fees) as a share of the loan principal:</p>
+        <table class="caps">
+          <thead><tr><th data-i18n="colLoan">Loan</th><th data-i18n="colTenor">Tenor</th><th data-i18n="colCap">Max per day</th></tr></thead>
+          <tbody id="caps-body"></tbody>
+        </table>
+        <ul class="facts">
+          <li data-i18n="ruleTotal">All interest, fees and late fees together may never exceed 100% of the principal.</li>
+          <li data-i18n="ruleLate">Late fees have the same daily caps.</li>
+          <li data-i18n="ruleCamilan">A licensed app may only use your camera, microphone and location. Asking for contacts, gallery or SMS is a warning sign.</li>
+        </ul>
+        <p class="muted small" data-i18n="rulesSince">In force since 1 January 2025. Sources below.</p>
+      </div>
+      <div class="card">
+        <h2 data-i18n="contactsTitle">Ask or report to the authorities</h2>
+        <ul id="contacts" class="contacts"></ul>
+        <p class="muted small" data-i18n="notOjk">This site is an independent community tool, not an OJK service. When in doubt, call 157.</p>
+      </div>
+    </section>
+
+    <section class="wrap card" aria-labelledby="list-heading">
+      <div class="list-head">
+        <h2 id="list-heading" data-i18n="listTitle">All licensed online lenders</h2>
+        <label class="filter"><span data-i18n="filterLabel">Filter</span>
+          <input id="list-filter" type="search" maxlength="60" data-i18n-placeholder="filterPlaceholder" placeholder="Name or company">
+        </label>
+      </div>
+      <p id="list-count" class="muted small"></p>
+      <div class="table-scroll">
+        <table class="lenders">
+          <thead><tr><th>#</th><th data-i18n="colBrand">Brand / app</th><th data-i18n="colCompany">Company</th></tr></thead>
+          <tbody id="lender-rows"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="assistant" class="assistant wrap" aria-labelledby="assistant-heading">
+      <h2 id="assistant-heading" data-i18n="assistantTitle">Ask the registry desk</h2>
+      <p data-i18n="assistantLead">The registry's AI agent answers from the list and OJK's rules above, in Bahasa Indonesia or English. Other agentic websites can call the same agent.</p>
+      <p class="assistant-note" data-i18n="assistantNote">Your messages and this page's data go to the AI provider you choose in the settings below. Nothing goes to us.</p>
+      <p id="assistant-status" role="status">Connecting the assistant… If this message stays, the assistant could not load. You can still use the page directly.</p>
+      <div id="agent-app">
+        <div data-ns-slot="header"></div>
+        <div class="assistant-panels">
+          <div data-ns-slot="chat"></div>
+          <div data-ns-slot="agents"></div>
+        </div>
+        <div data-ns-slot="settings"></div>
+      </div>
+    </section>
+
+    <section class="wrap card dev" aria-labelledby="dev-heading">
+      <h2 id="dev-heading" data-i18n="devTitle">For agents and developers</h2>
+      <p data-i18n="devLead">This desk is a building block. Any open agentic website can call its agent network, which runs in the visitor's own browser, on the visitor's own AI key, after the visitor agrees.</p>
+      <dl class="endpoints">
+        <dt data-i18n="devNetwork">Agent network URL</dt><dd><code id="network-url">cek_izin_pindar</code></dd>
+        <dt data-i18n="devManifest">Manifest</dt><dd><a href="agent-manifest.json"><code>agent-manifest.json</code></a></dd>
+        <dt data-i18n="devData">Plain data (CORS open)</dt><dd><a href="data/lenders.json"><code>data/lenders.json</code></a> · <a href="data/rules.json"><code>data/rules.json</code></a></dd>
+        <dt data-i18n="devShared">Shared with every site</dt><dd><code>check_lender_name</code>, <code>list_licensed_lenders</code>, <code>get_lending_rules</code></dd>
+      </dl>
+      <p class="small" data-i18n="devUsedBy">Used by Pinjam Aman, an assistant that checks loan offers before people borrow.</p>
+      <p class="small"><a href="https://pinjam-aman.vercel.app/">pinjam-aman.vercel.app</a></p>
+    </section>
+  </main>
+
+  <footer class="wrap footer">
+    <h2 class="small-heading" data-i18n="sourcesTitle">Sources</h2>
+    <ul id="sources" class="sources"></ul>
+    <p class="muted small" data-i18n="footerNote">Open source. Not affiliated with OJK. The list changes: always confirm with OJK before you borrow.</p>
+  </footer>
+</body>
+</html>

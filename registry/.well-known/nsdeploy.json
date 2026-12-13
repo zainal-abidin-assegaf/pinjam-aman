@@ -1,0 +1,18 @@
+{
+  "protocol": "nsdeploy-link/v1",
+  "exports": [
+    {
+      "network": "cek_izin_pindar",
+      "front_man": "registry_desk",
+      "aliases": [
+        "cek_izin_pindar",
+        "registry_desk"
+      ],
+      "url": "cek_izin_pindar"
+    }
+  ],
+  "imports": [],
+  "link_updates": {
+    "mode": "browser-local"
+  }
+}

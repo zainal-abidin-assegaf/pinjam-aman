@@ -1,0 +1,138 @@
+/* Pinjam Aman. Shared look with Cek Izin Pindar; only the colors differ. */
+:root {
+  --primary: #1f3c88;
+  --primary-dark: #152a63;
+  --primary-soft: #e8eefb;
+  --fg: #17212b;
+  --muted: #56636f;
+  --bg: #f5f7fb;
+  --card: #ffffff;
+  --border: #d6dce8;
+  --ok: #11734b;
+  --ok-soft: #e5f5ec;
+  --warn: #8a5a00;
+  --warn-soft: #fff4dc;
+  --bad: #b42318;
+  --bad-soft: #fdecea;
+  --radius: 14px;
+  --font: "Segoe UI", system-ui, -apple-system, Roboto, "Helvetica Neue", Arial, sans-serif;
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; font-family: var(--font); color: var(--fg); background: var(--bg); line-height: 1.55; font-size: 16px; }
+a { color: var(--primary-dark); }
+h1, h2, h3 { line-height: 1.2; margin: 0 0 .5em; }
+h1 { font-size: clamp(1.8rem, 4vw, 2.6rem); letter-spacing: -.01em; }
+h2 { font-size: 1.3rem; }
+.wrap { width: min(1080px, calc(100% - 32px)); margin-inline: auto; }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.muted { color: var(--muted); }
+.small { font-size: .9rem; }
+.small-heading { font-size: 1rem; }
+
+.topbar { background: var(--card); border-bottom: 1px solid var(--border); position: sticky; top: 0; z-index: 5; }
+.topbar-inner { display: flex; align-items: center; justify-content: space-between; padding: 10px 0; gap: 12px; }
+.brand { display: flex; align-items: center; gap: 10px; text-decoration: none; color: var(--fg); }
+.brand span { display: flex; flex-direction: column; line-height: 1.15; }
+.brand small { color: var(--muted); font-size: .8rem; }
+.lang { display: flex; border: 1px solid var(--border); border-radius: 999px; overflow: hidden; }
+.lang button { border: 0; background: transparent; padding: 6px 12px; font: inherit; font-weight: 600; cursor: pointer; color: var(--muted); }
+.lang button[aria-pressed="true"] { background: var(--primary); color: #fff; }
+
+.hero { background: linear-gradient(160deg, var(--primary-soft), var(--bg) 70%); padding: 48px 0 28px; }
+.eyebrow { text-transform: uppercase; letter-spacing: .08em; font-size: .78rem; font-weight: 700; color: var(--primary-dark); margin: 0 0 8px; }
+.lead { font-size: 1.1rem; max-width: 720px; color: #2c3a46; }
+.search { display: flex; gap: 10px; margin-top: 18px; max-width: 720px; }
+.search input { flex: 1; min-width: 0; }
+input[type="text"], input[type="search"], input[type="number"], textarea, select {
+  font: inherit; padding: 12px 14px; border: 1px solid var(--border); border-radius: 10px; background: #fff; color: var(--fg); width: 100%;
+}
+textarea { resize: vertical; min-height: 120px; }
+input:focus-visible, textarea:focus-visible, select:focus-visible, button:focus-visible { outline: 3px solid color-mix(in srgb, var(--primary) 45%, transparent); outline-offset: 2px; }
+.btn, .search button, form button[type="submit"] {
+  font: inherit; font-weight: 700; border: 0; border-radius: 10px; padding: 12px 20px; background: var(--primary); color: #fff; cursor: pointer; white-space: nowrap;
+}
+.btn:hover, .search button:hover, form button[type="submit"]:hover { background: var(--primary-dark); }
+.btn-ghost { background: transparent; color: var(--primary-dark); border: 1px solid var(--border); }
+.btn-ghost:hover { background: var(--primary-soft); }
+.form-error { color: var(--bad); font-weight: 600; }
+.snapshot { color: var(--muted); font-size: .9rem; margin-top: 12px; }
+
+.result { margin-top: 18px; max-width: 720px; border-radius: var(--radius); padding: 16px 18px; border: 1px solid var(--border); background: var(--card); }
+.result h2 { font-size: 1.15rem; margin-bottom: 6px; }
+.result p { margin: 0; }
+.result-licensed { background: var(--ok-soft); border-color: #a8dcc0; }
+.result-licensed h2 { color: var(--ok); }
+.result-similar_name { background: var(--warn-soft); border-color: #f1d08a; }
+.result-similar_name h2 { color: var(--warn); }
+.result-not_listed { background: var(--bad-soft); border-color: #f3b7b1; }
+.result-not_listed h2 { color: var(--bad); }
+
+.card { background: var(--card); border: 1px solid var(--border); border-radius: var(--radius); padding: 22px; margin-top: 24px; }
+.grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; }
+.grid-2 > .card { margin-top: 24px; }
+table { border-collapse: collapse; width: 100%; }
+th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--border); vertical-align: top; }
+th { font-size: .85rem; color: var(--muted); font-weight: 700; }
+.caps td:last-child { font-weight: 700; white-space: nowrap; }
+.facts { padding-left: 1.1em; }
+.facts li { margin: 6px 0; }
+.contacts { list-style: none; padding: 0; margin: 0; }
+.contacts li { display: flex; justify-content: space-between; gap: 12px; padding: 9px 0; border-bottom: 1px solid var(--border); flex-wrap: wrap; }
+.contacts strong, .contacts a { font-weight: 700; }
+.list-head { display: flex; align-items: end; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+.filter { display: flex; flex-direction: column; font-size: .85rem; font-weight: 600; color: var(--muted); min-width: 240px; }
+.table-scroll { max-height: 420px; overflow: auto; border: 1px solid var(--border); border-radius: 10px; }
+.lenders thead th { position: sticky; top: 0; background: var(--card); }
+.dev code { background: var(--primary-soft); padding: 2px 6px; border-radius: 6px; font-size: .9em; word-break: break-all; }
+.endpoints { display: grid; grid-template-columns: max-content 1fr; gap: 8px 16px; }
+.endpoints dt { font-weight: 700; }
+.endpoints dd { margin: 0; }
+.footer { padding: 28px 0 48px; }
+.sources { padding-left: 1.1em; font-size: .9rem; }
+
+@media (max-width: 760px) {
+  .grid-2 { grid-template-columns: 1fr; gap: 0; }
+  .search { flex-direction: column; }
+  .endpoints { grid-template-columns: 1fr; }
+  .assistant-panels { grid-template-columns: 1fr !important; }
+}
+
+/* Pinjam Aman's own parts. */
+.hero-grid { display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr); gap: 32px; align-items: center; }
+.hero-actions { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 18px; }
+.hero-actions .btn { text-decoration: none; display: inline-block; }
+.stats { background: var(--card); border: 1px solid var(--border); border-radius: var(--radius); padding: 18px 20px; }
+.stats p { margin: 0 0 12px; display: flex; flex-direction: column; }
+.stats strong { font-size: 1.8rem; color: var(--bad); line-height: 1.1; }
+.stats p:nth-child(3) strong { color: var(--ok); }
+.stats span { color: var(--muted); font-size: .92rem; }
+form.card label { display: block; font-weight: 600; font-size: .92rem; margin: 12px 0 0; }
+form.card label > span { display: block; margin-bottom: 4px; }
+.cost-fields { border: 1px dashed var(--border); border-radius: 12px; padding: 4px 14px 14px; margin: 16px 0 0; }
+.cost-fields legend { font-size: .9rem; font-weight: 700; color: var(--muted); padding: 0 6px; }
+.row-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 12px; }
+.form-actions { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 16px; }
+.report h3 { font-size: 1rem; margin: 18px 0 6px; }
+.verdict { font-weight: 800; font-size: 1.15rem; padding: 12px 14px; border-radius: 12px; margin: 0; }
+.verdict-danger { background: var(--bad-soft); color: var(--bad); }
+.verdict-caution { background: var(--warn-soft); color: var(--warn); }
+.verdict-no_red_flags { background: var(--ok-soft); color: var(--ok); }
+.lic-not_listed, .lic-similar_name { color: var(--bad); font-weight: 600; }
+.lic-licensed { color: var(--ok); font-weight: 600; }
+.signs { list-style: none; padding: 0; margin: 0; }
+.sign { border-left: 4px solid var(--warn); background: var(--warn-soft); padding: 8px 12px; border-radius: 8px; margin: 8px 0; display: flex; flex-direction: column; gap: 2px; }
+.sign-high { border-left-color: var(--bad); background: var(--bad-soft); }
+.sign span { font-size: .92rem; }
+.sign q { font-size: .85rem; color: var(--muted); font-style: italic; }
+.cost-bad { color: var(--bad); font-weight: 700; }
+.cost-ok { color: var(--ok); font-weight: 700; }
+#r-cost p { margin: 4px 0; }
+.steps li { margin: 8px 0; }
+.flow { padding-left: 1.2em; }
+.flow li { margin: 10px 0; }
+.flow strong { display: block; }
+@media (max-width: 760px) {
+  .hero-grid { grid-template-columns: 1fr; }
+  .row-2 { grid-template-columns: 1fr; }
+}

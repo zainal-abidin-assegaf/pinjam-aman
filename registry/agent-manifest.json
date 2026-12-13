@@ -1,0 +1,82 @@
+{
+  "brand": "Cek Izin Pindar",
+  "networks": [
+    {
+      "name": "cek_izin_pindar",
+      "front_man": "registry_desk",
+      "hocon": "./cek_izin_pindar.network.json",
+      "description": "Ask whether an online lender or loan app is licensed by OJK, or what OJK allows lenders to charge.",
+      "tags": [
+        "agentified-website",
+        "indonesia",
+        "consumer-protection",
+        "online-lending",
+        "registry"
+      ],
+      "sample_queries": [
+        "Is Kredit Pintar licensed by OJK?",
+        "Apakah 'AdaKami Cepat Cair' pinjol resmi?",
+        "What is the most a licensed lender may charge per day on a 30-day consumer loan?",
+        "Which licensed lenders have 'Dana' in their name?",
+        "Can you lend me Rp2 million?"
+      ]
+    }
+  ],
+  "llm_router": {
+    "base_url": "https://api.otari.ai/api/v1",
+    "mock": false,
+    "byok_router": "https://api.otari.ai/api/v1"
+  },
+  "allowed_peers": [],
+  "peer_policy": {
+    "mode": "closed",
+    "deny_origins": [],
+    "note": "Local agents and page-local actions only. Other agent sites may call this network; its bridge shares three public reads with every site."
+  },
+  "agent_mcp": {
+    "protocol": "nsdeploy-agent-mcp/v1",
+    "network": "cek_izin_pindar",
+    "front_man": "registry_desk",
+    "available": false,
+    "reason": "This is a static bundle; a public MCP facade requires an application host."
+  },
+  "theme": {
+    "primary": "#0f6b5c"
+  },
+  "linking": {
+    "protocol": "nsdeploy-link/v1",
+    "exports": [
+      {
+        "network": "cek_izin_pindar",
+        "front_man": "registry_desk",
+        "aliases": [
+          "cek_izin_pindar",
+          "registry_desk"
+        ],
+        "url": "cek_izin_pindar"
+      }
+    ],
+    "imports": [],
+    "link_updates": {
+      "mode": "browser-local"
+    }
+  },
+  "deployment": {
+    "mode": "static",
+    "self_contained_runtime": true,
+    "browser_mock": false,
+    "direct_byok": true,
+    "direct_mcp_requires_cors": true,
+    "public_mcp_facade": false
+  },
+  "actions": {
+    "version": 1,
+    "module": "./site-actions.js",
+    "bridge": "./bridge/action-bridge.html",
+    "agentTools": [
+      "check_lender_name",
+      "list_licensed_lenders",
+      "get_lending_rules"
+    ]
+  }
+}

@@ -1,0 +1,401 @@
+{
+  "snapshot": {
+    "count": 94,
+    "asOf": "2026-08-31",
+    "asOfLabel": "31 Aug 2026",
+    "checkedOn": "2026-12-12",
+    "note": "OJK's list of licensed online lenders (LPBBTI / pindar) as of 31 Aug 2026. The same 94 names appear in reports of the list as of 1 Dec 2026. OJK updates the list; always confirm with OJK (call 157) before borrowing.",
+    "sources": [
+      {
+        "label": "OJK: fintech lending directory (official, always current)",
+        "url": "https://ojk.go.id/id/kanal/iknb/data-dan-statistik/direktori/fintech/Default.aspx"
+      },
+      {
+        "label": "Infobank News: 94 pindar licensed by OJK, Aug 2026 data",
+        "url": "https://infobanknews.com/hindari-pinjol-ilegal-ini-daftar-94-pindar-yang-resmi-berizin-ojk-september-2026"
+      },
+      {
+        "label": "Metro TV News: 94 licensed pindar as of Dec 2026",
+        "url": "https://www.metrotvnews.com/read/kpLCvJmj-daftar-94-pinjol-resmi-berizin-ojk-per-desember-2026"
+      }
+    ]
+  },
+  "lenders": [
+    {
+      "brand": "Danamas",
+      "company": "PT Pasar Dana Pinjaman"
+    },
+    {
+      "brand": "Amartha",
+      "company": "PT Amartha Mikro Fintek"
+    },
+    {
+      "brand": "Dompet Kilat",
+      "company": "PT Indo FinTek"
+    },
+    {
+      "brand": "Boost",
+      "company": "PT Creative Mobile Adventure"
+    },
+    {
+      "brand": "Tokomodal",
+      "company": "PT Toko Modal Mitra Usaha"
+    },
+    {
+      "brand": "Modalku",
+      "company": "PT Mitrausaha Indonesia Grup"
+    },
+    {
+      "brand": "KTA Kilat",
+      "company": "PT Pendanaan Teknologi Nusa"
+    },
+    {
+      "brand": "Kredit Pintar",
+      "company": "PT Kredit Pintar Indonesia"
+    },
+    {
+      "brand": "Finmas",
+      "company": "PT Oriente Mas Sejahtera"
+    },
+    {
+      "brand": "KlikA2C",
+      "company": "PT Aman Cermat Cepat"
+    },
+    {
+      "brand": "Akseleran",
+      "company": "PT Akseleran Keuangan Inklusif Indonesia"
+    },
+    {
+      "brand": "Ammana",
+      "company": "PT Ammana Fintek Syariah"
+    },
+    {
+      "brand": "PinjamanGO",
+      "company": "PT Dana Pinjaman Inklusif"
+    },
+    {
+      "brand": "KoinP2P",
+      "company": "PT Lunaria Annua Teknologi"
+    },
+    {
+      "brand": "Pohondana",
+      "company": "PT Pohon Dana Indonesia"
+    },
+    {
+      "brand": "Mekar",
+      "company": "PT Mekar Investama Sampoerna"
+    },
+    {
+      "brand": "AdaKami",
+      "company": "PT Pembiayaan Digital Indonesia"
+    },
+    {
+      "brand": "Esta Kapital",
+      "company": "PT Esta Kapital Fintek"
+    },
+    {
+      "brand": "KreditPro",
+      "company": "PT Tri Digi Fin"
+    },
+    {
+      "brand": "FINTAG",
+      "company": "PT Fintagra Homido Indonesia"
+    },
+    {
+      "brand": "RupiahCepat",
+      "company": "PT Kredit Utama Fintech Indonesia"
+    },
+    {
+      "brand": "Crowdo",
+      "company": "PT Mediator Komunitas Indonesia"
+    },
+    {
+      "brand": "Indodana",
+      "company": "PT Artha Dana Teknologi"
+    },
+    {
+      "brand": "JULO",
+      "company": "PT Julo Teknologi Finansial"
+    },
+    {
+      "brand": "Pinjamin",
+      "company": "PT Progo Puncak Group"
+    },
+    {
+      "brand": "DanaKredi",
+      "company": "PT Pindar Berbagi Bersama"
+    },
+    {
+      "brand": "OVO Finansial",
+      "company": "PT Indonusa Bara Sejahtera"
+    },
+    {
+      "brand": "PinjamModal",
+      "company": "PT Finansial Integrasi Teknologi"
+    },
+    {
+      "brand": "Alami",
+      "company": "PT Alami Fintek Sharia"
+    },
+    {
+      "brand": "AwanTunai",
+      "company": "PT Simplefi Teknologi Indonesia"
+    },
+    {
+      "brand": "Danakini",
+      "company": "PT Dana Kini Indonesia"
+    },
+    {
+      "brand": "Singa",
+      "company": "PT Abadi Sejahtera Finansindo"
+    },
+    {
+      "brand": "Danamerdeka",
+      "company": "PT Intekno Raya"
+    },
+    {
+      "brand": "Easycash",
+      "company": "PT Indonesia Fintopia Technology"
+    },
+    {
+      "brand": "Pinjamyuk",
+      "company": "PT Kuaikuai Tech Indonesia"
+    },
+    {
+      "brand": "Finplus",
+      "company": "PT Rezeki Bersama Teknologi"
+    },
+    {
+      "brand": "Uangme",
+      "company": "PT UangMe Fintek Indonesia"
+    },
+    {
+      "brand": "PinjamDuit",
+      "company": "PT Stanford Teknologi Indonesia"
+    },
+    {
+      "brand": "Dana Syariah",
+      "company": "PT Dana Syariah Indonesia"
+    },
+    {
+      "brand": "Batumbu",
+      "company": "PT Berdayakan Usaha Indonesia"
+    },
+    {
+      "brand": "Cashcepat",
+      "company": "PT Artha Permata Makmur"
+    },
+    {
+      "brand": "klikUMKM",
+      "company": "PT Pinjaman Kemakmuran Rakyat"
+    },
+    {
+      "brand": "Pinjam Gampang",
+      "company": "PT Kredit Plus Teknologi"
+    },
+    {
+      "brand": "Cicil",
+      "company": "PT Cicil Solusi Mitra Teknologi"
+    },
+    {
+      "brand": "Lumbungdana",
+      "company": "PT Lumbung Dana Indonesia"
+    },
+    {
+      "brand": "KrediOne",
+      "company": "PT Inovasi Terdepan Nusantara"
+    },
+    {
+      "brand": "Kredinesia",
+      "company": "PT Kreditku Teknologi Indonesia"
+    },
+    {
+      "brand": "Pintek",
+      "company": "PT Pinduit Teknologi Indonesia"
+    },
+    {
+      "brand": "ModalRakyat",
+      "company": "PT Modal Rakyat Indonesia"
+    },
+    {
+      "brand": "Solusiku",
+      "company": "PT Anugerah Digital Indonesia"
+    },
+    {
+      "brand": "Cairin",
+      "company": "PT Idana Solusi Sejahtera"
+    },
+    {
+      "brand": "Danaku",
+      "company": "PT Trust Teknologi Finansial"
+    },
+    {
+      "brand": "KlikKami",
+      "company": "PT Harapan Fintech Indonesia"
+    },
+    {
+      "brand": "Duha Syariah",
+      "company": "PT Duha Madani Syariah"
+    },
+    {
+      "brand": "Invoila",
+      "company": "PT Sol Mitra Fintec"
+    },
+    {
+      "brand": "Sanders One Stop Solution",
+      "company": "PT Satustop Finansial Solusi"
+    },
+    {
+      "brand": "DanaBagus",
+      "company": "PT Dana Bagus Indonesia"
+    },
+    {
+      "brand": "UKU",
+      "company": "PT Teknologi Merlin Sejahtera"
+    },
+    {
+      "brand": "Kredito",
+      "company": "PT Fintek Digital Indonesia"
+    },
+    {
+      "brand": "AdaPundi",
+      "company": "PT Info Tekno Siaga"
+    },
+    {
+      "brand": "Lentera Dana Nusantara",
+      "company": "PT Lentera Dana Nusantara"
+    },
+    {
+      "brand": "Modal Nasional",
+      "company": "PT Solusi Teknologi Finansial"
+    },
+    {
+      "brand": "Komunal",
+      "company": "PT Komunal Finansial Indonesia"
+    },
+    {
+      "brand": "Restock.ID",
+      "company": "PT Cerita Teknologi Indonesia"
+    },
+    {
+      "brand": "Avantee",
+      "company": "PT Grha Dana Bersama"
+    },
+    {
+      "brand": "Gradana",
+      "company": "PT Gradana Teknoruci Indonesia"
+    },
+    {
+      "brand": "Danacita",
+      "company": "PT Inclusive Finance Group"
+    },
+    {
+      "brand": "Pijar",
+      "company": "PT IKI Karunia Indonesia"
+    },
+    {
+      "brand": "Ivoji",
+      "company": "PT Finansia Aira Teknologi"
+    },
+    {
+      "brand": "Indofund.id",
+      "company": "PT Bursa Akselerasi Indonesia"
+    },
+    {
+      "brand": "iGrow",
+      "company": "PT iGrow Resources Indonesia"
+    },
+    {
+      "brand": "Danai.id",
+      "company": "PT Adiwisata Finansial Teknologi"
+    },
+    {
+      "brand": "DUMI",
+      "company": "PT Fidac Inovasi Teknologi"
+    },
+    {
+      "brand": "Lahan Sikam",
+      "company": "PT Lampung Berkah Finansial Teknologi"
+    },
+    {
+      "brand": "Qazwa",
+      "company": "PT Qazwa Mitra Hasanah"
+    },
+    {
+      "brand": "KrediFazz",
+      "company": "PT KrediFazz Digital Indonesia"
+    },
+    {
+      "brand": "KreditOK",
+      "company": "PT Doeku Peduli Indonesia"
+    },
+    {
+      "brand": "Aktivaku",
+      "company": "PT Aktivaku Investama Teknologi"
+    },
+    {
+      "brand": "Danain",
+      "company": "PT Mulia Inovasi Digital"
+    },
+    {
+      "brand": "Indosaku",
+      "company": "PT Indosaku Teknologi Indonesia"
+    },
+    {
+      "brand": "Edufund",
+      "company": "PT Fintech Bina Bangsa"
+    },
+    {
+      "brand": "GandengTangan",
+      "company": "PT Kreasi Anak Indonesia"
+    },
+    {
+      "brand": "PAPITUPI Syariah",
+      "company": "PT Piranti Alphabet Perkasa"
+    },
+    {
+      "brand": "BantuSaku",
+      "company": "PT Smartec Teknologi Indonesia"
+    },
+    {
+      "brand": "Danabijak",
+      "company": "PT Digital Micro Indonesia"
+    },
+    {
+      "brand": "AdaModal",
+      "company": "PT Solid Fintek Indonesia"
+    },
+    {
+      "brand": "SamaKita",
+      "company": "PT Sejahtera Sama Kita"
+    },
+    {
+      "brand": "KawanCicil",
+      "company": "PT Kawan Cicil Teknologi Utama"
+    },
+    {
+      "brand": "KlikCair",
+      "company": "PT Klikcair Magga Jaya"
+    },
+    {
+      "brand": "Ethis",
+      "company": "PT Ethis Fintek Indonesia"
+    },
+    {
+      "brand": "SAMIR",
+      "company": "PT Sahabat Mikro Fintek"
+    },
+    {
+      "brand": "UATAS",
+      "company": "PT Plus Ultra Abadi"
+    },
+    {
+      "brand": "Asetku",
+      "company": "PT Pintar Inovasi Digital"
+    },
+    {
+      "brand": "Findaya",
+      "company": "PT Mapan Global Reksa"
+    }
+  ]
+}

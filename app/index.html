@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Pinjam Aman: check a loan offer before you borrow</title>
+  <meta name="description" content="Paste a loan offer from SMS or WhatsApp. AI agents check the lender against OJK's licensed list on a second website, spot scam signs, and work out the true cost against OJK's caps. Runs in your browser, on your own AI key.">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="assistant.css">
+  <script type="module" src="js/app.js"></script>
+  <script type="module" src="site.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="wrap topbar-inner">
+      <a class="brand" href="./">
+        <img src="favicon.svg" alt="" width="32" height="32">
+        <span><strong>Pinjam Aman</strong><small data-i18n="brandTag">Check a loan offer before you borrow</small></span>
+      </a>
+      <nav class="lang" aria-label="Language">
+        <button type="button" data-lang="id" aria-pressed="false">ID</button>
+        <button type="button" data-lang="en" aria-pressed="true">EN</button>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="wrap hero-grid">
+        <div>
+          <p class="eyebrow" data-i18n="eyebrow">Open agentic website · consumer protection</p>
+          <h1 data-i18n="heroTitle">Got a loan offer? Check it before you borrow.</h1>
+          <p class="lead" data-i18n="heroLead">Paste the message you received. A network of AI agents checks the lender's OJK licence on a separate registry website, looks for scam signs, and works out what the loan really costs.</p>
+          <p class="hero-actions">
+            <a class="btn" href="#assistant" data-i18n="ctaChat">Ask the assistant</a>
+            <a class="btn btn-ghost" href="#check" data-i18n="ctaForm">Use the form</a>
+          </p>
+        </div>
+        <aside class="stats" aria-label="Why it matters">
+          <p><strong>31.571</strong><span data-i18n="stat1">complaints about illegal online loans to OJK, Jan–Sep 2026</span></p>
+          <p><strong>951</strong><span data-i18n="stat2">illegal lenders shut down by Satgas PASTI in the same months</span></p>
+          <p><strong>94</strong><span data-i18n="stat3">lenders are licensed. Everyone else is illegal.</span></p>
+          <a class="small" href="https://finansial.bisnis.com/read/20261006/55/2010326/ojk-terima-35438-pengaduan-entitas-keuangan-ilegal-hingga-september" rel="noopener" data-i18n="statSource">Source: Bisnis.com, 6 Oct 2026</a>
+        </aside>
+      </div>
+    </section>
+
+    <section id="check" class="wrap grid-2" aria-labelledby="check-heading">
+      <form id="check-form" class="card" autocomplete="off" novalidate>
+        <h2 id="check-heading" data-i18n="formTitle">Check an offer</h2>
+        <label for="f-message"><span data-i18n="fMessage">The offer's message (SMS, WhatsApp, ad)</span>
+          <textarea id="f-message" name="message" maxlength="4000" data-i18n-placeholder="fMessageHint" placeholder="Paste the message here"></textarea>
+        </label>
+        <label for="f-lender"><span data-i18n="fLender">Lender or app name</span>
+          <input id="f-lender" name="lender" type="text" maxlength="80" data-i18n-placeholder="fLenderHint" placeholder="e.g. DanaKilat88">
+        </label>
+        <fieldset class="cost-fields">
+          <legend data-i18n="fCostTitle">Loan numbers (optional, for the cost check)</legend>
+          <div class="row-2">
+            <label for="f-principal"><span data-i18n="fPrincipal">Loan amount (Rp)</span>
+              <input id="f-principal" name="principal" type="number" inputmode="numeric" min="50000" step="1000" placeholder="1000000">
+            </label>
+            <label for="f-received"><span data-i18n="fReceived">Money you actually receive (Rp)</span>
+              <input id="f-received" name="received" type="number" inputmode="numeric" min="1" step="1000" placeholder="850000">
+            </label>
+            <label for="f-repay"><span data-i18n="fRepay">Total you must pay back (Rp)</span>
+              <input id="f-repay" name="totalRepay" type="number" inputmode="numeric" min="1" step="1000" placeholder="1300000">
+            </label>
+            <label for="f-tenor"><span data-i18n="fTenor">Length (days)</span>
+              <input id="f-tenor" name="tenorDays" type="number" inputmode="numeric" min="1" max="1825" step="1" placeholder="14">
+            </label>
+          </div>
+          <label for="f-type"><span data-i18n="fType">Loan type</span>
+            <select id="f-type" name="loanType">
+              <option value="consumptive" data-i18n="fTypeC">Personal / consumer</option>
+              <option value="productive" data-i18n="fTypeP">Business / productive</option>
+            </select>
+          </label>
+        </fieldset>
+        <p id="form-error" class="form-error" role="alert" hidden></p>
+        <div class="form-actions">
+          <button type="submit" data-i18n="fSubmit">Check this offer</button>
+          <button type="button" id="example-button" class="btn btn-ghost" data-i18n="fExample">Try an example</button>
+          <button type="button" id="clear-button" class="btn btn-ghost" data-i18n="fClear">Clear</button>
+        </div>
+      </form>
+
+      <section id="report" class="card report" aria-live="polite" aria-labelledby="report-heading">
+        <h2 id="report-heading" data-i18n="reportTitle">Report</h2>
+        <p id="report-empty" class="muted" data-i18n="reportEmpty">Fill in the form, or ask the assistant below. The report appears here.</p>
+        <div id="report-body" hidden>
+          <p id="verdict" class="verdict"></p>
+          <h3 data-i18n="rLicence">Licence (from Cek Izin Pindar)</h3>
+          <p id="r-licence"></p>
+          <h3 data-i18n="rSigns">Scam signs in the message</h3>
+          <ul id="r-signs" class="signs"></ul>
+          <h3 data-i18n="rCost">True cost vs OJK's cap</h3>
+          <div id="r-cost"></div>
+          <h3 data-i18n="rNext">What to do now</h3>
+          <ol id="r-next"></ol>
+        </div>
+      </section>
+    </section>
+
+    <section id="assistant" class="assistant wrap" aria-labelledby="assistant-heading">
+      <h2 id="assistant-heading" data-i18n="assistantTitle">Ask Pinjam Aman</h2>
+      <p data-i18n="assistantLead">Paste an offer or describe your situation, in Bahasa Indonesia or English. The assistant asks the Cek Izin Pindar registry (after you agree on a card), checks the message and the numbers with this page's own code, and fills in the report above. If an illegal lender is already harassing you, it helps you with the next steps.</p>
+      <p class="assistant-note" data-i18n="assistantNote">Your messages and this page's data go to the AI provider you choose in the settings below, and the registry's agent runs in your browser too. Nothing goes to us. Do not paste your ID number, PIN or OTP.</p>
+      <p id="assistant-status" role="status">Connecting the assistant… If this message stays, the assistant could not load. You can still use the page directly.</p>
+      <div id="agent-app">
+        <div data-ns-slot="header"></div>
+        <div class="assistant-panels">
+          <div data-ns-slot="chat"></div>
+          <div data-ns-slot="agents"></div>
+        </div>
+        <div data-ns-slot="settings"></div>
+      </div>
+    </section>
+
+    <section class="wrap grid-2" aria-labelledby="help-heading">
+      <div class="card">
+        <h2 id="help-heading" data-i18n="helpTitle">Already caught by an illegal lender?</h2>
+        <ol id="help-steps" class="steps"></ol>
+      </div>
+      <div class="card">
+        <h2 data-i18n="contactsTitle">Where to ask or report</h2>
+        <ul id="contacts" class="contacts"></ul>
+        <p class="muted small" data-i18n="contactsFrom">Contacts and OJK's rules come live from the Cek Izin Pindar registry.</p>
+        <p class="small"><a id="registry-link" href="https://cek-izin-pindar.vercel.app/" rel="noopener" data-i18n="registryLink">Open the Cek Izin Pindar registry</a></p>
+      </div>
+    </section>
+
+    <section class="wrap card how" aria-labelledby="how-heading">
+      <h2 id="how-heading" data-i18n="howTitle">How the agents work together</h2>
+      <ol class="flow">
+        <li><strong data-i18n="how1t">Pinjam Aman agent</strong><span data-i18n="how1">reads your message with this page's own scam rules and cost calculator, and fills in the report.</span></li>
+        <li><strong data-i18n="how2t">Victim support agent</strong><span data-i18n="how2">takes over when someone is already being harassed, with steps and contacts.</span></li>
+        <li><strong data-i18n="how3t">Cek Izin Pindar agent (another website)</strong><span data-i18n="how3">answers whether a lender is licensed. It runs in your browser after you agree on a consent card. Any other agentic website can call it too.</span></li>
+      </ol>
+      <p class="small muted" data-i18n="howKeys">Everything runs in your browser, on the AI provider and key you choose. The networks are public JSON files: <a href="agent-manifest.json">agent-manifest.json</a>.</p>
+    </section>
+  </main>
+
+  <footer class="wrap footer">
+    <p class="muted small" data-i18n="footerNote">Pinjam Aman is an independent, open-source community tool. It is not OJK and does not lend money. Scam signs are found by fixed rules and cannot catch everything: when in doubt, call OJK on 157.</p>
+  </footer>
+</body>
+</html>

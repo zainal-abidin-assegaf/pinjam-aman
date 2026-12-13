@@ -1,0 +1,17 @@
+{
+  "protocol": "nsdeploy-link/v1",
+  "exports": [
+    {
+      "network": "pinjam_aman",
+      "front_man": "pinjam_aman",
+      "aliases": [
+        "pinjam_aman"
+      ],
+      "url": "pinjam_aman"
+    }
+  ],
+  "imports": [],
+  "link_updates": {
+    "mode": "browser-local"
+  }
+}
